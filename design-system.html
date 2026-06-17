@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Design System — Vermelho &amp; Creme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           DESIGN SYSTEM — variables
+           ============================================ */
+        :root {
+            --red-deep:      #A81919;
+            --red-velvet:    #8C1212;
+            --red-dark:      #6A0D0D;
+            --red-shadow:    rgba(106, 13, 13, 0.5);
+            --red-blob-1:    rgba(120, 20, 20, 0.35);
+            --red-blob-2:    rgba(90, 10, 10, 0.25);
+            --red-blob-3:    rgba(140, 18, 18, 0.20);
+            --cream:         #FAF6EB;
+            --cream-soft:    rgba(250, 246, 235, 0.7);
+            --cream-dim:     rgba(250, 246, 235, 0.25);
+            --font-display:  'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        /* ============================================
+           RESET / BASE
+           ============================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-display);
+            background: var(--red-deep);
+            color: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           ORGANIC BLOBS — background layers
+           ============================================ */
+        .blob {
+            position: fixed;
+            border-radius: 60% 40% 50% 50% / 45% 55% 45% 55%;
+            filter: blur(60px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            width: 55vw;
+            height: 55vw;
+            top: -15vw;
+            left: -12vw;
+            background: var(--red-blob-1);
+            animation: blobFloat 22s ease-in-out infinite alternate;
+        }
+
+        .blob-2 {
+            width: 50vw;
+            height: 50vw;
+            bottom: -18vw;
+            right: -15vw;
+            background: var(--red-blob-2);
+            animation: blobFloat 28s ease-in-out infinite alternate-reverse;
+        }
+
+        .blob-3 {
+            width: 40vw;
+            height: 40vw;
+            top: 30vh;
+            right: -10vw;
+            background: var(--red-blob-3);
+            animation: blobFloat 20s ease-in-out infinite alternate;
+        }
+
+        .blob-4 {
+            width: 35vw;
+            height: 35vw;
+            bottom: 5vh;
+            left: -8vw;
+            background: var(--red-blob-1);
+            animation: blobFloat 26s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes blobFloat {
+            0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33%  { transform: translate(3vw, -4vw) scale(1.08) rotate(8deg); }
+            66%  { transform: translate(-2vw, 3vw) scale(0.92) rotate(-5deg); }
+            100% { transform: translate(4vw, 2vw) scale(1.04) rotate(12deg); }
+        }
+
+        /* ============================================
+           SPARKLES / STARS
+           ============================================ */
+        .sparkle {
+            position: fixed;
+            color: var(--cream);
+            font-size: 1.6rem;
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            animation: sparkleFloat 5s ease-in-out infinite;
+        }
+
+        .sparkle::before { content: '✦'; }
+
+        .sparkle:nth-child(1)  { top: 8%;  left: 6%;  animation-delay: 0.0s; font-size: 1.2rem; }
+        .sparkle:nth-child(2)  { top: 15%; left: 88%; animation-delay: 0.8s; font-size: 2.0rem; }
+        .sparkle:nth-child(3)  { top: 40%; left: 4%;  animation-delay: 1.6s; font-size: 1.0rem; }
+        .sparkle:nth-child(4)  { top: 70%; left: 92%; animation-delay: 2.4s; font-size: 1.8rem; }
+        .sparkle:nth-child(5)  { top: 85%; left: 8%;  animation-delay: 3.2s; font-size: 1.3rem; }
+        .sparkle:nth-child(6)  { top: 25%; left: 94%; animation-delay: 4.0s; font-size: 0.9rem; }
+        .sparkle:nth-child(7)  { top: 55%; left: 2%;  animation-delay: 1.0s; font-size: 1.5rem; }
+        .sparkle:nth-child(8)  { top: 90%; left: 85%; animation-delay: 2.0s; font-size: 1.1rem; }
+        .sparkle:nth-child(9)  { top: 10%; left: 50%; animation-delay: 3.5s; font-size: 0.8rem; }
+        .sparkle:nth-child(10) { top: 75%; left: 50%; animation-delay: 4.5s; font-size: 1.4rem; }
+
+        @keyframes sparkleFloat {
+            0%   { opacity: 0; transform: translateY(0) scale(0.6); }
+            25%  { opacity: 0.9; transform: translateY(-12px) scale(1.1); }
+            50%  { opacity: 0; transform: translateY(-24px) scale(0.8); }
+            100% { opacity: 0; transform: translateY(-24px) scale(0.4); }
+        }
+
+        /* ============================================
+           MAIN CONTENT CARD
+           ============================================ */
+        .card {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            width: 100%;
+            background: rgba(250, 246, 235, 0.04);
+            backdrop-filter: blur(2px);
+            border: 1px solid var(--cream-dim);
+            border-radius: 2.5rem;
+            padding: 4rem 3.5rem;
+            text-align: center;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        .card h1 {
+            font-size: clamp(2.6rem, 7vw, 4.8rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+            margin-bottom: 0.4em;
+        }
+
+        .card h1 em {
+            font-style: italic;
+            font-weight: 600;
+            color: var(--cream-soft);
+        }
+
+        .card .sub {
+            font-size: clamp(1rem, 2.2vw, 1.3rem);
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cream-soft);
+            margin-bottom: 2rem;
+        }
+
+        .card p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--cream-soft);
+            margin-bottom: 2.8rem;
+            max-width: 540px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============================================
+           BUTTON
+           ============================================ */
+        .btn {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--red-deep);
+            background: var(--cream);
+            padding: 1rem 3rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(106, 13, 13, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--cream);
+            border: 1.5px solid var(--cream);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--cream);
+            color: var(--red-deep);
+        }
+
+        /* ============================================
+           DECORATIVE DIVIDER
+           ============================================ */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2.2rem 0 2.6rem;
+            color: var(--cream-dim);
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--cream-dim);
+        }
+
+        /* ============================================
+           COLOR SWATCHES
+           ============================================ */
+        .swatches {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .swatch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            color: var(--cream-soft);
+        }
+
+        .swatch-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1.5px solid var(--cream-dim);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 640px) {
+            body { padding: 1.2rem; }
+            .card { padding: 2.5rem 1.5rem; border-radius: 1.8rem; }
+            .btn { display: block; width: 100%; }
+            .btn-outline { margin-left: 0; margin-top: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== BLOBS ====== -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+
+    <!-- ====== SPARKLES ====== -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <!-- ====== MAIN CARD ====== -->
+    <main class="card">
+
+        <h1>
+            Vermelho<br>
+            <em>&amp; Creme</em>
+        </h1>
+
+        <div class="sub">Design System • Art Déco</div>
+
+        <p>
+            Tipografia serifada, formas orgânicas e uma paleta
+            inspirada no contraste entre o vermelho cereja profundo
+            e o off-white aveludado.
+        </p>
+
+        <div>
+            <a href="#" class="btn">Explorar</a>
+            <a href="#" class="btn btn-outline">Componentes</a>
+        </div>
+
+        <div class="divider">Paleta</div>
+
+        <div class="swatches">
+            <div class="swatch">
+                <span class="swatch-circle" style="background:#A81919"></span>
+                #A81919
+            </div>
+            <div class="swatch">
+                <span class="swatch-circle" style="background:#8C1212"></span>
+                #8C1212
+            </div>
+            <div class="swatch">
+                <span class="swatch-circle" style="background:#6A0D0D"></span>
+                #6A0D0D
+            </div>
+            <div class="swatch">
+                <span class="swatch-circle" style="background:#FAF6EB"></span>
+                #FAF6EB
+            </div>
+            <div class="swatch">
+                <span class="swatch-circle" style="background:rgba(250,246,235,0.4); border-color:transparent"></span>
+                cream /60
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

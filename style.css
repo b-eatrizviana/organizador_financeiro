@@ -1,0 +1,726 @@
+/* ============================================
+   DESIGN SYSTEM — Vermelho & Creme
+   ============================================ */
+:root {
+    --red-deep:      #AB1B2A;
+    --red-velvet:    #8C1212;
+    --red-dark:      #6A0D0D;
+    --cream:         #F7F0E5;
+    --cream-soft:    rgba(247, 240, 229, 0.7);
+    --cream-dim:     rgba(247, 240, 229, 0.25);
+    --cream-card:    #F7F0E5;
+    --green-warm:    #2d7a56;
+    --red-warm:      #c0392b;
+    --gold-warm:     #c99546;
+    --font-display:  'Playfair Display', Georgia, serif;
+    --font-body:     'Inter', 'Segoe UI', Tahoma, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--red-deep);
+    color: var(--cream);
+    padding: 24px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================
+   LIQUID BLOBS — lava lamp psychedelic
+   ============================================ */
+.liquid-blob {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    will-change: transform;
+    filter: blur(30px);
+}
+
+/* --- blob 1 — off-white large --- */
+.lb-1 {
+    width: 65vw;
+    height: 60vw;
+    top: -20vw;
+    left: -15vw;
+    background: rgba(247, 240, 229, 0.50);
+    border-radius: 63% 37% 48% 52% / 38% 52% 48% 62%;
+    animation: liquidFloat1 8s ease-in-out infinite alternate;
+}
+
+/* --- blob 2 — deep red massive --- */
+.lb-2 {
+    width: 70vw;
+    height: 55vw;
+    bottom: -22vw;
+    right: -20vw;
+    background: rgba(171, 27, 42, 0.80);
+    border-radius: 40% 60% 55% 45% / 55% 40% 60% 45%;
+    animation: liquidFloat2 10s ease-in-out infinite alternate-reverse;
+}
+
+/* --- blob 3 — cream mid --- */
+.lb-3 {
+    width: 45vw;
+    height: 50vw;
+    top: 25vh;
+    right: -12vw;
+    background: rgba(247, 240, 229, 0.40);
+    border-radius: 52% 48% 38% 62% / 62% 38% 60% 40%;
+    animation: liquidFloat3 9s ease-in-out infinite alternate;
+}
+
+/* --- blob 4 — dark red accent --- */
+.lb-4 {
+    width: 40vw;
+    height: 38vw;
+    bottom: 10vh;
+    left: -10vw;
+    background: rgba(140, 18, 18, 0.85);
+    border-radius: 58% 42% 65% 35% / 42% 58% 35% 65%;
+    animation: liquidFloat4 11s ease-in-out infinite alternate-reverse;
+}
+
+/* --- blob 5 — cream small drift --- */
+.lb-5 {
+    width: 30vw;
+    height: 32vw;
+    top: 5vh;
+    left: 35vw;
+    background: rgba(247, 240, 229, 0.35);
+    border-radius: 45% 55% 52% 48% / 48% 52% 45% 55%;
+    animation: liquidFloat1 7s ease-in-out infinite alternate-reverse;
+}
+
+/* --- blob 6 — deep red vein --- */
+.lb-6 {
+    width: 50vw;
+    height: 35vw;
+    top: 50vh;
+    left: 20vw;
+    background: rgba(106, 13, 13, 0.70);
+    border-radius: 50% 50% 42% 58% / 55% 45% 58% 42%;
+    animation: liquidFloat2 12s ease-in-out infinite alternate;
+}
+
+/* --- blob 7 — cream bright highlight --- */
+.lb-7 {
+    width: 25vw;
+    height: 28vw;
+    bottom: 30vh;
+    right: 5vw;
+    background: rgba(247, 240, 229, 0.45);
+    border-radius: 55% 45% 48% 52% / 42% 58% 45% 55%;
+    animation: liquidFloat3 8s ease-in-out infinite alternate-reverse;
+}
+
+/* ===== liquid float keyframes ===== */
+@keyframes liquidFloat1 {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+    25%  { transform: translate(8vw, -10vw) scale(1.12) rotate(12deg); }
+    50%  { transform: translate(-6vw, 7vw) scale(0.88) rotate(-8deg); }
+    75%  { transform: translate(10vw, 4vw) scale(1.06) rotate(18deg); }
+    100% { transform: translate(-5vw, -6vw) scale(0.92) rotate(-10deg); }
+}
+
+@keyframes liquidFloat2 {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+    25%  { transform: translate(-10vw, 6vw) scale(0.90) rotate(-14deg); }
+    50%  { transform: translate(7vw, -8vw) scale(1.15) rotate(10deg); }
+    75%  { transform: translate(-8vw, -4vw) scale(0.94) rotate(-6deg); }
+    100% { transform: translate(5vw, 10vw) scale(1.08) rotate(16deg); }
+}
+
+@keyframes liquidFloat3 {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+    33%  { transform: translate(7vw, 9vw) scale(1.10) rotate(14deg); }
+    66%  { transform: translate(-9vw, -6vw) scale(0.86) rotate(-10deg); }
+    100% { transform: translate(5vw, -8vw) scale(1.04) rotate(8deg); }
+}
+
+@keyframes liquidFloat4 {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+    33%  { transform: translate(-7vw, -9vw) scale(0.85) rotate(-12deg); }
+    66%  { transform: translate(9vw, 7vw) scale(1.18) rotate(16deg); }
+    100% { transform: translate(-5vw, 10vw) scale(0.92) rotate(-8deg); }
+}
+
+/* ============================================
+   SPARKLES
+   ============================================ */
+.sparkle {
+    position: fixed;
+    color: var(--cream);
+    font-size: 1.6rem;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    animation: sparkleFloat 5s ease-in-out infinite;
+}
+
+.sparkle::before { content: '✦'; }
+
+.sparkle:nth-child(1)  { top: 6%;  left: 5%;  animation-delay: 0.0s; font-size: 1.0rem; }
+.sparkle:nth-child(2)  { top: 12%; left: 92%; animation-delay: 0.8s; font-size: 1.6rem; }
+.sparkle:nth-child(3)  { top: 38%; left: 3%;  animation-delay: 1.6s; font-size: 0.8rem; }
+.sparkle:nth-child(4)  { top: 72%; left: 95%; animation-delay: 2.4s; font-size: 1.4rem; }
+.sparkle:nth-child(5)  { top: 88%; left: 6%;  animation-delay: 3.2s; font-size: 1.1rem; }
+.sparkle:nth-child(6)  { top: 22%; left: 96%; animation-delay: 4.0s; font-size: 0.7rem; }
+.sparkle:nth-child(7)  { top: 55%; left: 2%;  animation-delay: 1.0s; font-size: 1.3rem; }
+.sparkle:nth-child(8)  { top: 93%; left: 88%; animation-delay: 2.0s; font-size: 0.9rem; }
+.sparkle:nth-child(9)  { top: 8%;  left: 48%; animation-delay: 3.5s; font-size: 0.6rem; }
+.sparkle:nth-child(10) { top: 78%; left: 50%; animation-delay: 4.5s; font-size: 1.2rem; }
+
+@keyframes sparkleFloat {
+    0%   { opacity: 0; transform: translateY(0) scale(0.6); }
+    25%  { opacity: 0.8; transform: translateY(-12px) scale(1.1); }
+    50%  { opacity: 0; transform: translateY(-24px) scale(0.8); }
+    100% { opacity: 0; transform: translateY(-24px) scale(0.4); }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+header {
+    text-align: center;
+    margin-bottom: 36px;
+    position: relative;
+}
+
+header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    position: relative;
+    display: inline-block;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--cream-soft);
+    font-size: 0.95rem;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+}
+
+/* ============================================
+   RING BG — anéis flutuantes
+   ============================================ */
+.ring-bg {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: ringFadeIn 2s ease-out forwards;
+}
+
+.ring-bg {
+    width: clamp(200px, 50vw, 400px);
+    height: auto;
+    top: 5%;
+    left: -8%;
+    animation: ringFadeIn 2s ease-out forwards, ringSpin 30s linear infinite;
+}
+
+.ring-bg-2 {
+    width: clamp(260px, 60vw, 500px);
+    bottom: 2%;
+    right: -12%;
+    top: auto;
+    left: auto;
+    animation: ringFadeIn 2.4s ease-out forwards, ringSpin 40s linear infinite reverse;
+}
+
+@keyframes ringSpin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes ringFadeIn {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* ============================================
+   DECORATIVE CORNERS — curvas nos cards
+   ============================================ */
+.deco-section {
+    position: relative;
+}
+
+.deco-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    opacity: 0;
+    animation: cornerAppear 0.8s ease-out forwards;
+}
+
+.deco-corner path {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    animation: drawCorner 1s ease-out forwards;
+}
+
+.deco-corner.top-left     { top: -6px;  left: -6px;  animation-delay: 0.2s; }
+.deco-corner.top-left path { animation-delay: 0.2s; }
+.deco-corner.top-right    { top: -6px;  right: -6px; animation-delay: 0.4s; }
+.deco-corner.top-right path { animation-delay: 0.4s; }
+.deco-corner.bottom-left  { bottom: -6px; left: -6px;  animation-delay: 0.6s; }
+.deco-corner.bottom-left path { animation-delay: 0.6s; }
+.deco-corner.bottom-right { bottom: -6px; right: -6px; animation-delay: 0.8s; }
+.deco-corner.bottom-right path { animation-delay: 0.8s; }
+
+@keyframes cornerAppear {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes drawCorner {
+    0%   { stroke-dashoffset: 120; }
+    100% { stroke-dashoffset: 0; }
+}
+
+/* ============================================
+   CARDS DE RESUMO
+   ============================================ */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: var(--cream-card);
+    border-radius: 18px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+.card .label {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: #6a5a4a;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.card .valor {
+    font-family: var(--font-body);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.receita .valor { color: var(--green-warm); }
+.despesa .valor { color: var(--red-warm); }
+.saldo .valor  { color: #3e2a1e; }
+
+/* ============================================
+   FORMULÁRIO
+   ============================================ */
+.form-section {
+    background: var(--cream-card);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.form-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+    color: #3e2a1e;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+#formTransacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    color: #6a5a4a;
+    margin-bottom: 3px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+    padding: 9px 12px;
+    border: 1.5px solid #d4c9bf;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+    outline: none;
+    background: #fff;
+    color: #3e2a1e;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--red-velvet);
+    box-shadow: 0 0 0 3px rgba(140, 18, 18, 0.15);
+}
+
+.tipo-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding-top: 22px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #3e2a1e;
+    font-weight: 500;
+    font-family: var(--font-body);
+}
+
+.radio-label input[type="radio"] {
+    accent-color: var(--red-velvet);
+    width: 16px;
+    height: 16px;
+}
+
+#formTransacao button {
+    grid-column: 1 / -1;
+    padding: 11px;
+    background: var(--red-velvet);
+    color: var(--cream);
+    border: none;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: background 0.25s, transform 0.15s;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+#formTransacao button:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+}
+
+#formTransacao button:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   TABELAS
+   ============================================ */
+.transacoes-section {
+    background: var(--cream-card);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.transacoes-section.dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.tabela-col { min-width: 0; }
+
+.resultado-box {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 28px 32px;
+    margin-top: 12px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f5efe4, #efe6d8);
+    border: 1px solid #e0d4c4;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: resultFadeIn 0.8s ease-out 0.6s forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.resultado-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    animation: shimmer 4s ease-in-out 1.5s infinite;
+}
+
+@keyframes resultFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+    0%   { left: -100%; }
+    100% { left: 200%; }
+}
+
+.resultado-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.resultado-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6a5a4a;
+    font-weight: 600;
+}
+
+.resultado-valor {
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.total-receita .resultado-valor { color: var(--green-warm); }
+.total-despesa .resultado-valor { color: var(--red-warm); }
+.resultado-divisor { width: 1px; height: 60px; background: #d4c9bf; }
+.saldo-final .resultado-valor {
+    color: #3e2a1e;
+    font-size: 1.8rem;
+    transition: color 0.4s;
+    animation: valorPulse 2s ease-in-out 1.8s infinite;
+}
+
+.saldo-final .resultado-valor.positivo { color: var(--green-warm); }
+.saldo-final .resultado-valor.negativo { color: var(--red-warm); }
+
+@keyframes valorPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+}
+
+.tabela-col h2 {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: #3e2a1e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.tabela-col h2::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.tabela-col:first-child h2::before { background: var(--green-warm); }
+.tabela-col:last-child h2::before  { background: var(--red-warm); }
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #e0d4c4;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 0.65rem;
+    color: var(--cream);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--red-velvet);
+    font-weight: 600;
+    font-family: var(--font-body);
+}
+
+thead th:first-child { border-radius: 10px 0 0 0; }
+thead th:last-child  { border-radius: 0 10px 0 0; }
+
+tbody td {
+    padding: 11px 14px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #ede5d9;
+    transition: background 0.15s;
+    white-space: nowrap;
+    color: #3e2a1e;
+    font-family: var(--font-body);
+}
+
+tbody tr:nth-child(even) { background: #faf5ec; }
+tbody tr:nth-child(odd)  { background: #fff; }
+tbody tr:hover           { background: #f0ebe5; }
+tbody tr:last-child td   { border-bottom: none; }
+
+tbody tr.pago td {
+    opacity: 0.55;
+    text-decoration: line-through;
+    text-decoration-color: #bcaaa4;
+}
+
+tbody tr.pago td:last-child { text-decoration: none; }
+tbody tr.pago td .btn-status { opacity: 1; }
+
+/* ============================================
+   STATUS BADGE
+   ============================================ */
+.btn-status {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.65rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+    min-width: 68px;
+    font-family: var(--font-body);
+}
+
+.btn-status.pendente {
+    background: #fdf0d5;
+    color: #b87a2c;
+}
+
+.btn-status.pendente:hover {
+    background: #b87a2c;
+    color: #fff;
+}
+
+.btn-status.recebido,
+.btn-status.pago {
+    background: #dfefe6;
+    color: var(--green-warm);
+}
+
+.btn-status.recebido:hover,
+.btn-status.pago:hover {
+    background: var(--green-warm);
+    color: #fff;
+}
+
+.valor-positivo { color: var(--green-warm); font-weight: 600; }
+.valor-negativo { color: var(--red-warm); font-weight: 600; }
+
+/* ============================================
+   BOTÕES DE AÇÃO
+   ============================================ */
+.btn-deletar {
+    padding: 4px 10px;
+    background: none;
+    border: 1px solid var(--red-warm);
+    color: var(--red-warm);
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.65rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+}
+
+.btn-deletar:hover {
+    background: var(--red-warm);
+    color: #fff;
+}
+
+.btn-editar {
+    padding: 4px 10px;
+    background: none;
+    border: 1px solid #8d7a6a;
+    color: #8d7a6a;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.65rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+}
+
+.btn-editar:hover {
+    background: #8d7a6a;
+    color: #fff;
+}
+
+.acoes { white-space: nowrap; text-align: right; }
+.acoes .btn-editar { margin-right: 4px; }
+
+.sem-transacoes {
+    text-align: center;
+    color: #bcaaa4;
+    padding: 28px 0;
+    font-style: italic;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+}
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+@media (max-width: 700px) {
+    body { padding: 12px; }
+    .resumo { grid-template-columns: 1fr; gap: 10px; }
+    #formTransacao { grid-template-columns: 1fr; }
+    .tipo-group { padding-top: 0; }
+    .transacoes-section.dupla { grid-template-columns: 1fr; }
+    .form-section, .transacoes-section { padding: 18px; }
+}
