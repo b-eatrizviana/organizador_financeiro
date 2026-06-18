@@ -710,17 +710,74 @@ canvas#donutChart{width:140px;height:140px;filter:drop-shadow(0 4px 12px rgba(0,
 </div>
 
 <script>
-let transacoes = JSON.parse(localStorage.getItem('financas')) || [];
-let metas = JSON.parse(localStorage.getItem('metas')) || [];
-metas.forEach((m,i)=>{if(!m.id)m.id=Date.now()+i});
-let aportes = JSON.parse(localStorage.getItem('aportes')) || [];
+const API = 'api/';
+let transacoes = [], metas = [], aportes = [];
 let editandoId = null;
 const hoje = new Date().toISOString().slice(0,10);
-transacoes.forEach(t=>{if(t.diario===undefined)t.diario=false});
 
-function salvar() { localStorage.setItem('financas', JSON.stringify(transacoes)); }
-function salvarMetas() { localStorage.setItem('metas', JSON.stringify(metas)); }
-function salvarAportes() { localStorage.setItem('aportes', JSON.stringify(aportes)); }
+async function carregarDados() {
+  try {
+    const [r1, r2, r3] = await Promise.all([
+      fetch(API+'transacoes.php').then(r=>r.json()),
+      fetch(API+'metas.php').then(r=>r.json()),
+      fetch(API+'aportes.php').then(r=>r.json())
+    ]);
+    transacoes = r1.map(t=>({...t, pago:!!t.pago, diario:!!t.diario, _saved:true}));
+    metas = r2.map(m=>({...m, _saved:true}));
+    aportes = r3.map(a=>({...a, _saved:true}));
+    metas.forEach((m,i)=>{if(!m.id)m.id=Date.now()+i});
+    transacoes.forEach(t=>{if(t.diario===undefined)t.diario=false});
+    renderizarTudo(); renderizarContas(); renderizarMetas(); renderizarAportes(); renderizarDiario(); atualizarSelectMetas();
+  } catch(e) { console.error('Erro ao carregar dados:', e); }
+}
+
+async function api(method, endpoint, body) {
+  const opts = { method, headers: {'Content-Type':'application/json'} };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(API+endpoint, opts);
+  return r.json();
+}
+
+async function salvar() {
+  for (const t of transacoes) {
+    try {
+      const exists = transacoes.find(x=>x.id===t.id);
+      if (exists._saved) await api('PUT', 'transacoes.php', t);
+      else { await api('POST', 'transacoes.php', t); t._saved = true; }
+    } catch(e) { await api('POST', 'transacoes.php', t); t._saved = true; }
+  }
+}
+async function salvarMetas() {
+  for (const m of metas) {
+    try {
+      if (m._saved) continue;
+      await api('POST', 'metas.php', m); m._saved = true;
+    } catch(e) { await api('POST', 'metas.php', m); m._saved = true; }
+  }
+}
+async function salvarAportes() {
+  for (const a of aportes) {
+    try {
+      if (a._saved) continue;
+      await api('POST', 'aportes.php', a); a._saved = true;
+    } catch(e) { await api('POST', 'aportes.php', a); a._saved = true; }
+  }
+}
+async function deletarTransacao(id) {
+  await api('DELETE', 'transacoes.php?id='+id);
+  transacoes = transacoes.filter(t=>t.id!==id);
+}
+async function deletarMeta(id) {
+  await api('DELETE', 'metas.php?id='+id);
+  aportes = aportes.filter(a=>a.meta_id!==id);
+  metas = metas.filter(m=>m.id!==id);
+}
+async function deletarAporte(mes, metaId) {
+  let url = 'aportes.php?mes='+encodeURIComponent(mes);
+  if (metaId) url += '&metaId='+metaId;
+  await api('DELETE', url);
+  aportes = aportes.filter(a=>!(a.mes===mes && (!metaId || a.metaId===metaId)));
+}
 function fmt(v) { return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 
 function formatarInputValor(e) {
@@ -827,9 +884,9 @@ function renderizarContas() {
   ).join('');
 }
 
-function toggleConta(id) {
+async function toggleConta(id) {
   const t = transacoes.find(t=>t.id===id);
-  if(t){t.pago=!t.pago;salvar();renderizarContas();atualizarProximaConta();renderizarTudo()}
+  if(t){t.pago=!t.pago;await salvar();renderizarContas();atualizarProximaConta();renderizarTudo()}
 }
 
 function atualizarProximaConta() {
@@ -885,20 +942,20 @@ function renderizarDiario() {
   tbody.innerHTML = diarios.map(t=>
     `<tr><td>${t.descricao}</td><td>${t.categoria}</td><td class="valor-negativo">${fmt(t.valor)}</td><td style="white-space:nowrap"><button class="btn-deletar-diario" data-id="${t.id}" style="padding:3px 8px;background:none;border:1px solid var(--red-warm);color:var(--red-warm);border-radius:999px;cursor:pointer;font-size:.6rem">Excluir</button></td></tr>`
   ).join('');
-  document.querySelectorAll('.btn-deletar-diario').forEach(b=>b.addEventListener('click',e=>{
+  document.querySelectorAll('.btn-deletar-diario').forEach(b=>b.addEventListener('click',async e=>{
     e.stopPropagation();
     const id=Number(b.dataset.id);
-    transacoes=transacoes.filter(x=>x.id!==id);salvar();renderizarDiario();renderizarTudo();renderizarContas();atualizarProximaConta();
+    await deletarTransacao(id);renderizarDiario();renderizarTudo();renderizarContas();atualizarProximaConta();
   }));
 }
 
-function adicionarDiario() {
+async function adicionarDiario() {
   const desc = document.getElementById('diarioDesc').value.trim();
   const val = parseFloat(document.getElementById('diarioValor').value.replace(/\./g,'').replace(',','.'));
   const cat = document.getElementById('diarioCat').value;
   if (!desc || !val || !cat) return;
   transacoes.push({id:Date.now(), descricao:desc, valor:val, categoria:cat, tipo:'despesa', pago:false, data:hoje, vencimento:'', diario:true});
-  salvar();
+  await salvar();
   document.getElementById('diarioDesc').value='';
   document.getElementById('diarioValor').value='';
   document.getElementById('diarioCat').value='';
@@ -907,12 +964,12 @@ function adicionarDiario() {
   atualizarProximaConta();
 }
 
-function adicionarMeta() {
+async function adicionarMeta() {
   const nome = document.getElementById('metaNome').value.trim();
   const val = parseFloat(document.getElementById('metaValor').value.replace(/\./g,'').replace(',','.'));
   if(!nome||!val) return;
   metas.push({id:Date.now(), nome, valor:val});
-  salvarMetas(); renderizarMetas(); atualizarSelectMetas();
+  await salvarMetas(); renderizarMetas(); atualizarSelectMetas();
   document.getElementById('metaNome').value=''; document.getElementById('metaValor').value='';
 }
 
@@ -953,20 +1010,20 @@ function renderizarAportes() {
       <button class="cal-deletar" data-mes="${mes}" title="Excluir aportes deste mês">✕</button>
     </div>`;
   }).join('');
-  document.querySelectorAll('.cal-deletar').forEach(b=>b.addEventListener('click',e=>{
+  document.querySelectorAll('.cal-deletar').forEach(b=>b.addEventListener('click',async e=>{
     e.stopPropagation();
     const mes = b.dataset.mes;
-    if(confirm('Excluir todos os aportes de '+mes+'?')){aportes=aportes.filter(a=>a.mes!==mes);salvarAportes();renderizarAportes();renderizarMetas()}
+    if(confirm('Excluir todos os aportes de '+mes+'?')){await deletarAporte(mes);renderizarAportes();renderizarMetas()}
   }));
 }
 
-function adicionarAporte() {
+async function adicionarAporte() {
   const metaId = Number(document.getElementById('aporteMeta').value);
   const mes = document.getElementById('aporteMes').value;
   const val = parseFloat(document.getElementById('aporteValor').value.replace(/\./g,'').replace(',','.'));
   if (!metaId || !mes || !val) return;
   aportes.push({id:Date.now(), metaId, mes, valor:val});
-  salvarAportes(); renderizarAportes(); renderizarMetas();
+  await salvarAportes(); renderizarAportes(); renderizarMetas();
   document.getElementById('aporteMes').value=''; document.getElementById('aporteValor').value='';
 }
 
@@ -1007,20 +1064,20 @@ function renderizarTudo() {
   renderizarTabela(document.getElementById('listaReceitas'), receitas, 'valor-positivo', 'receita');
   renderizarTabela(document.getElementById('listaDespesas'), despesas, 'valor-negativo', 'despesa');
 
-  document.querySelectorAll('.btn-status').forEach(b=>b.addEventListener('click',e=>{
+  document.querySelectorAll('.btn-status').forEach(b=>b.addEventListener('click',async e=>{
     e.stopPropagation();
     const id=Number(b.dataset.id), t=transacoes.find(x=>x.id===id);
-    if(t){t.pago=!t.pago;salvar();renderizarTudo();renderizarContas();atualizarProximaConta()}
+    if(t){t.pago=!t.pago;await salvar();renderizarTudo();renderizarContas();atualizarProximaConta()}
   }));
-  document.querySelectorAll('.btn-pagar').forEach(b=>b.addEventListener('click',e=>{
+  document.querySelectorAll('.btn-pagar').forEach(b=>b.addEventListener('click',async e=>{
     e.stopPropagation();
     const id=Number(b.dataset.id), t=transacoes.find(x=>x.id===id);
-    if(t){t.pago=true;salvar();renderizarTudo();renderizarContas();atualizarProximaConta()}
+    if(t){t.pago=true;await salvar();renderizarTudo();renderizarContas();atualizarProximaConta()}
   }));
-  document.querySelectorAll('.btn-deletar').forEach(b=>b.addEventListener('click',e=>{
+  document.querySelectorAll('.btn-deletar').forEach(b=>b.addEventListener('click',async e=>{
     e.stopPropagation();
     const id=Number(b.dataset.id);
-    transacoes=transacoes.filter(t=>t.id!==id);salvar();renderizarTudo();
+    await deletarTransacao(id);renderizarTudo();
     renderizarContas();atualizarProximaConta();
   }));
   document.querySelectorAll('.btn-editar').forEach(b=>b.addEventListener('click',e=>{
@@ -1045,7 +1102,7 @@ function renderizarTudo() {
   renderizarDiario();
 }
 
-document.getElementById('formTransacao').addEventListener('submit',e=>{
+document.getElementById('formTransacao').addEventListener('submit',async e=>{
   e.preventDefault();
   const descricao = document.getElementById('descricao').value.trim();
   const valor = parseFloat(document.getElementById('valor').value.replace(/\./g,'').replace(',','.'));
@@ -1063,7 +1120,7 @@ document.getElementById('formTransacao').addEventListener('submit',e=>{
     const diario = document.getElementById('diarioCheck').checked;
     transacoes.push({id:Date.now(), descricao, valor, categoria, tipo, pago:false, data:hoje, vencimento, diario});
   }
-  salvar();
+  await salvar();
   e.target.reset();
   document.querySelector('input[name="tipo"][value="receita"]').checked=true;
   document.getElementById('diarioCheck').checked=false;
@@ -1071,12 +1128,7 @@ document.getElementById('formTransacao').addEventListener('submit',e=>{
   renderizarContas();
 });
 
-renderizarTudo();
-renderizarContas();
-renderizarMetas();
-renderizarAportes();
-renderizarDiario();
-atualizarSelectMetas();
+carregarDados();
 </script>
 
 </body>
